@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chart to Text</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <h1>Chart to Text</h1>
+      <p>Turn a chart screenshot into a short description and a readable data table.</p>
+    </header>
+
+    <form id="chart-form" class="toolbar" enctype="multipart/form-data">
+      <div class="field file-field">
+        <label for="chart">Upload chart</label>
+        <input id="chart" name="chart" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg"
+               aria-describedby="upload-hint">
+        <small id="upload-hint">One PNG or JPEG, up to 20 MB</small>
+      </div>
+      <div class="field">
+        <label for="chart-type">Chart type</label>
+        <select id="chart-type" name="chart_type">
+          <option value="Bar/column">Bar/column</option>
+          <option value="Line">Line</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="analyze" type="submit" class="primary">Analyze chart</button>
+        <button id="try-example" type="button" class="secondary">Try an example</button>
+      </div>
+    </form>
+
+    <p id="status" class="notice" role="status" aria-atomic="true"></p>
+    <p id="error" class="notice error" role="alert" aria-atomic="true"></p>
+
+    <div class="workspace">
+      <section class="card" aria-labelledby="preview-title">
+        <div class="card-heading">
+          <h2 id="preview-title">Chart preview</h2>
+          <span id="example-badge" class="sample-badge">Fictional example</span>
+        </div>
+        <figure>
+          <figcaption id="preview-label">Monthly orders</figcaption>
+          <div class="image-frame">
+            <img id="preview" src="{{ url_for('static', filename='example-orders.png') }}"
+                 data-example="{{ url_for('static', filename='example-orders.png') }}"
+                 width="800" height="437"
+                 alt="Monthly orders chart. Its description and values appear in the results.">
+            <p id="preview-unavailable" hidden>Image preview unavailable.</p>
+          </div>
+        </figure>
+      </section>
+
+      <section id="results" class="card" aria-labelledby="description-heading" aria-busy="false">
+        <div class="card-heading">
+          <h2 id="description-heading">Chart description</h2>
+          <span id="result-badge" class="sample-badge" hidden>Example result</span>
+        </div>
+        <p id="empty" class="empty-state">Analyze the example or upload your own chart to get started.</p>
+        <div id="output" hidden>
+          <div class="description">
+            <p id="takeaway" class="takeaway"></p>
+            <p id="description"></p>
+            <p id="uncertainty" class="note" hidden></p>
+            <p id="observation" class="note" hidden></p>
+            <p id="model-note" class="note" hidden></p>
+          </div>
+          <div class="table-heading">
+            <h3 id="table-title">Data table</h3>
+            <button type="button" id="download" class="secondary">Download CSV</button>
+          </div>
+          <div class="table-region" tabindex="0" role="region" aria-labelledby="table-title">
+            <table aria-labelledby="table-title">
+              <thead><tr id="column-headings"></tr></thead>
+              <tbody id="data-rows"></tbody>
+            </table>
+          </div>
+          <p id="notes" class="note" hidden></p>
+        </div>
+      </section>
+    </div>
+    <noscript><p class="notice error">Enable JavaScript to upload and analyze a chart.</p></noscript>
+  </main>
+</body>
+</html>
